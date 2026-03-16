@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ site.title }}{% endblock %}</title>
+    <meta name="description" content="{% block description %}{{ site.description }}{% endblock %}">
+    <link rel="stylesheet" href="{{ site.base_url }}/assets/css/style.css">
+    <link rel="alternate" type="application/rss+xml" title="{{ site.title }} RSS Feed" href="{{ site.base_url }}/feed.xml">
+    
+    {% if site.google_analytics_id %}
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics_id }}"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', '{{ site.google_analytics_id }}');
+    </script>
+    {% endif %}
+    
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <!-- Header Banner -->
+    <header class="site-header">
+        <div class="header-banner">
+            <div class="container">
+                <div class="site-branding">
+                    <h1 class="site-title"><a href="{{ site.base_url }}/">{{ site.title }}</a></h1>
+                    <p class="site-tagline">{{ site.tagline }}</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Navigation Menu -->
+        <nav class="main-nav">
+            <div class="container">
+                <ul class="nav-menu">
+                    <li><a href="{{ site.base_url }}/">Home</a></li>
+                    {% if sidebar and sidebar.pages %}
+                        {% for page in sidebar.pages %}
+                        <li><a href="{{ page|page_url }}">{{ page.title }}</a></li>
+                        {% endfor %}
+                    {% endif %}
+                    <li><a href="{{ site.base_url }}/feed.xml">RSS</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <div class="site-content">
+        <div class="container">
+            <div class="content-wrapper">
+                <!-- Main Content (Left) -->
+                <main class="main-content">
+                    {% block content %}{% endblock %}
+                </main>
+
+                <!-- Sidebar (Right) -->
+                <aside class="sidebar">
+                    {% if sidebar %}
+                        <!-- Archive by Year Widget -->
+                        {% if sidebar.posts_by_year %}
+                        <div class="widget widget-archive">
+                            <h3 class="widget-title">Archive by Year</h3>
+                            <ul class="archive-list">
+                                {% for year, year_posts in sidebar.posts_by_year %}
+                                <li>
+                                    <a href="{{ site.base_url }}/#year-{{ year }}">
+                                        {{ year }} <span class="count">({{ year_posts|length }})</span>
+                                    </a>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        {% endif %}
+
+                        <!-- Categories Widget -->
+                        {% if sidebar.categories %}
+                        <div class="widget widget-categories">
+                            <h3 class="widget-title">Categories</h3>
+                            <ul class="category-list">
+                                {% for category in sidebar.categories %}
+                                <li>
+                                    <a href="{{ site.base_url }}/categories/{{ category.slug|urlencode }}.html">
+                                        {{ category.name }} <span class="count">({{ category.count }})</span>
+                                    </a>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        {% endif %}
+
+                        <!-- Tags Widget -->
+                        {% if sidebar.tags %}
+                        <div class="widget widget-tags">
+                            <h3 class="widget-title">Tags</h3>
+                            <div class="tag-cloud">
+                                {% for tag in sidebar.tags %}
+                                <a href="{{ site.base_url }}/tags/{{ tag.slug|urlencode }}.html" class="tag">
+                                    {{ tag.name }} <span class="count">{{ tag.count }}</span>
+                                </a>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endif %}
+                    {% endif %}
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p class="copyright">&copy; {{ site.year }}{% if site.current_year and site.current_year != site.year %} - {{ site.current_year }}{% endif %} {{ site.title }}. All rights reserved.</p>
+                    <p class="generator">Generated from WordPress on {{ site.build_date }}</p>
+                </div>
+                <div class="footer-links">
+                    <a href="{{ site.base_url }}/feed.xml">RSS Feed</a>
+                    <a href="{{ site.base_url }}/sitemap.xml">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ site.base_url }}/assets/js/main.js"></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

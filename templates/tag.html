@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Tag: {{ tag.name }} - {{ site.title }}{% endblock %}
+
+{% block content %}
+<div class="archive-header">
+    <h1>Tag: {{ tag.name }}</h1>
+    <p class="post-count">{{ posts|length }} post{% if posts|length != 1 %}s{% endif %}</p>
+</div>
+
+<div class="posts-list">
+    {% for post in posts %}
+    <article class="post-summary">
+        <h2 class="post-title">
+            <a href="{{ post|post_url }}">{{ post.title }}</a>
+        </h2>
+        
+        <div class="post-meta">
+            <span class="post-date">{{ post.date|format_date }}</span>
+            <span class="post-author">by {{ post.author }}</span>
+        </div>
+        
+        <div class="post-excerpt">
+            {% if post.excerpt %}
+                {{ post.excerpt }}
+            {% else %}
+                {{ post.content|excerpt }}
+            {% endif %}
+        </div>
+        
+        <a href="{{ post|post_url }}" class="read-more">Read more →</a>
+    </article>
+    {% endfor %}
+</div>
+
+<nav class="archive-navigation">
+    <a href="{{ site.base_url }}/" class="back-home">← Back to Home</a>
+</nav>
+{% endblock %}

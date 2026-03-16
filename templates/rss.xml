@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>{{ site.title }}</title>
+        <link>{{ site.base_url }}</link>
+        <description>{{ site.description }}</description>
+        <language>en-us</language>
+        <lastBuildDate>{{ build_date.strftime('%a, %d %b %Y %H:%M:%S +0000') }}</lastBuildDate>
+        <atom:link href="{{ site.base_url }}/feed.xml" rel="self" type="application/rss+xml" />
+        
+        {% for post in posts %}
+        <item>
+            <title>{{ post.title }}</title>
+            <link>{{ post|post_url }}</link>
+            <guid>{{ post|post_url }}</guid>
+            <pubDate>{{ post.date.strftime('%a, %d %b %Y %H:%M:%S +0000') }}</pubDate>
+            <description><![CDATA[
+                {% if post.excerpt %}
+                    {{ post.excerpt }}
+                {% else %}
+                    {{ post.content|excerpt }}
+                {% endif %}
+            ]]></description>
+            {% for category in post.categories %}
+            <category>{{ category.name }}</category>
+            {% endfor %}
+        </item>
+        {% endfor %}
+    </channel>
+</rss>

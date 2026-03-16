@@ -1,0 +1,25 @@
+{
+  "database": {
+    "host": "localhost",
+    "user": "root",
+    "password": "password",
+    "database": "wordpress"
+  },
+  "site": {
+    "title": "My Blog",
+    "tagline": "A secure static blog",
+    "description": "Stories, thoughts and ideas",
+    "base_url": "",
+    "year": 2026,
+    "build_date": "(auto-set by generator)",
+    "google_analytics_id": "G-XXXXXXXXXX"
+  },
+  "output_dir": "public",
+  "posts_per_page": 10,
+  "wordpress_uploads_path": "/path/to/wordpress/wp-content/uploads",
+  "permalink_structure": "wordpress",
+  "template_dir": "templates",
+  "excluded_pages": [
+    "sample-page"
+  ]
+}
