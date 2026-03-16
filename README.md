@@ -441,9 +441,19 @@ For large blogs (1000+ posts):
 - Consider CDN for even faster delivery
 - Enable gzip/brotli compression on your host
 
+## Author
+
+**Wan Leung Wong**
+- Email: me at wanleung dot com
+- GitHub: [https://github.com/wanleung](https://github.com/wanleung)
+
 ## License
 
-MIT License - Feel free to use and modify for your needs.
+Copyright (C) 2026 Wan Leung Wong
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+
+See [LICENSE](LICENSE) for the full license text.
 
 ## Contributing
 
